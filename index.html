@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfolio</title>
+  <meta name="description" content="Portfolio of selected projects.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#work">Skip to projects</a>
+  <header class="top">
+    <a class="mark" href="#" data-bind="initials" aria-label="Back to top"></a>
+    <nav aria-label="Sections">
+      <a href="#work">Work</a>
+      <a href="#toolkit" data-if="skills">Toolkit</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="theme" type="button" aria-label="Switch colour theme"><span aria-hidden="true"></span></button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow"><span data-bind="role"></span> · Portfolio <span data-bind="year"></span></p>
+      <h1 data-bind="name"></h1>
+      <p class="lede" data-bind="intro"></p>
+      <div class="actions">
+        <a class="btn solid" href="#work">See the work <span aria-hidden="true">↓</span></a>
+        <a class="btn" data-href="github" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <section id="work" aria-labelledby="work-h">
+      <div class="section-head">
+        <p class="eyebrow">01</p>
+        <h2 id="work-h">Selected work</h2>
+        <p class="count" data-bind="count"></p>
+      </div>
+      <div class="projects" id="projects"></div>
+    </section>
+
+    <section id="toolkit" aria-labelledby="tool-h" data-if="skills">
+      <div class="section-head">
+        <p class="eyebrow">02</p>
+        <h2 id="tool-h">Toolkit</h2>
+      </div>
+      <ul class="skills" id="skills"></ul>
+    </section>
+
+    <section id="contact" class="contact" aria-labelledby="contact-h">
+      <p class="eyebrow">Contact</p>
+      <h2 id="contact-h">Have something to build?</h2>
+      <p class="lede">The fastest way to reach me is through GitHub.</p>
+      <a class="btn solid" data-href="github" target="_blank" rel="noopener">Find me on GitHub <span aria-hidden="true">↗</span></a>
+    </section>
+  </main>
+
+  <footer>
+    <span>© <span data-bind="year"></span> <span data-bind="name"></span></span>
+    <a href="#">Back to top ↑</a>
+  </footer>
+
+  <script src="projects.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
