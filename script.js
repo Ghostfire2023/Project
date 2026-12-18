@@ -54,7 +54,9 @@
       card.appendChild(fig);
     }
     var body = el("div", "body");
-    body.appendChild(el("p", "eyebrow", String(i + 1).padStart(2, "0") + (p.year ? " · " + p.year : "")));
+    var meta = el("p", "eyebrow", String(i + 1).padStart(2, "0") + (p.year ? " · " + p.year : ""));
+    if (p.status) meta.appendChild(el("span", "status", p.status));
+    body.appendChild(meta);
     body.appendChild(el("h3", null, p.title));
     if (p.summary) body.appendChild(el("p", "summary", p.summary));
     if (p.highlights && p.highlights.length) {

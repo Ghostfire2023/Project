@@ -72,7 +72,13 @@ section { padding: clamp(3.5rem, 9vh, 6rem) 0; }
 .section-head .eyebrow { grid-column: 1 / -1; margin: 0; }
 .count { margin: 0; font: 400 .8125rem var(--mono); color: var(--muted); }
 
-.projects { display: grid; gap: 1.5rem; }
+.projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+.project:not(.no-image), .project:first-child, .empty { grid-column: 1 / -1; }
+.project:first-child h3 { font-size: clamp(2.25rem, 6vw, 4.5rem); }
+.project .eyebrow { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; }
+.status { color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: .2rem .6rem; font-size: .6875rem; letter-spacing: .06em; }
+.body { display: flex; flex-direction: column; }
+.body .actions { margin-top: auto; padding-top: 2rem; }
 .empty { margin: 0; padding: 3rem 1.5rem; text-align: center; color: var(--muted); border: 1px dashed var(--line); border-radius: 1rem; }
 .project {
   display: grid; grid-template-columns: 1.15fr 1fr; background: var(--surface);
@@ -101,7 +107,7 @@ footer {
 }
 
 @media (max-width: 48rem) {
-  .project { grid-template-columns: 1fr; }
+  .projects, .project { grid-template-columns: 1fr; }
   .project:nth-child(even) .shot { order: 0; }
   .top nav { gap: 1rem; }
 }
